@@ -27,7 +27,7 @@ public static class StorageRegistration
             .AddScoped<IDialogueRevisions, SqliteRevisions>()
             .AddScoped<IDialogueCleanup, SqliteCleanup>()
             .AddScoped<ICharacterCatalog, SqliteCharacterCatalog>()
-            .AddScoped<ILineStore, SqliteLines>()
+            .AddScoped<ILineEditor, SqliteLines>()
             .AddScoped<IPreviewService, SqlitePreviews>();
     }
 
