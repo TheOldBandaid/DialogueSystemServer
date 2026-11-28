@@ -21,7 +21,7 @@ public static class StorageRegistration
             .AddSingleton<ISessionEpoch>(services => services.GetRequiredService<SessionEpoch>())
             .AddSingleton<GraphSnapshots>()
             .AddDbContext<DialogueDbContext>(options => options.UseSqlite(connection.ToString()).AddInterceptors(new SqliteSearch()))
-            .AddScoped<IAccountStore, SqliteAccounts>()
+            .AddScoped<IAccountService, SqliteAccounts>()
             .AddScoped<IPasswordService, PasswordService>()
             .AddScoped<IDialogueCatalog, SqliteDialogueCatalog>()
             .AddScoped<IDialogueRevisions, SqliteRevisions>()
