@@ -25,10 +25,10 @@ public static class StorageRegistration
             .AddScoped<IPasswordService, PasswordService>()
             .AddScoped<IDialogueCatalog, SqliteDialogueCatalog>()
             .AddScoped<IDialogueRevisions, SqliteRevisions>()
-            .AddScoped<IDialogueCleanupStore, SqliteCleanup>()
+            .AddScoped<IDialogueCleanup, SqliteCleanup>()
             .AddScoped<ICharacterCatalog, SqliteCharacterCatalog>()
             .AddScoped<ILineStore, SqliteLines>()
-            .AddScoped<IPreviewStore, SqlitePreviews>();
+            .AddScoped<IPreviewService, SqlitePreviews>();
     }
 
     public static async Task InitializeDialogueDatabaseAsync(

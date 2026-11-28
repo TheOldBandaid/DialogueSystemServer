@@ -13,9 +13,7 @@ var dataDirectory = Directory.CreateDirectory(
 builder.Services.AddDialogueStorage(dataDirectory.FullName);
 builder.Services.AddSingleton(_ => new DataDirectoryLease(dataDirectory.FullName));
 builder.Services.AddScoped<LineEditor>();
-builder.Services.AddScoped<PreviewService>();
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddScoped<DialogueCleanupService>();
 builder.Services.AddDataProtection().PersistKeysToFileSystem(dataDirectory.CreateSubdirectory("keys"));
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
 {
