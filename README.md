@@ -2,6 +2,43 @@
 
 Приложение на C#, ASP.NET Core 10 и SQLite: редактор графа, персонажи, условия переходов, прохождение с историей и сохранённые версии диалогов.
 
+## Запуск в Docker
+
+Нужен Docker Desktop в режиме Linux-контейнеров. Команды выполняются из корня проекта.
+
+1. Скопировать `.env.example` в `.env`, если локальный файл ещё не создан.
+2. Задать `DIALOGUE_ADMIN_PASSWORD` и `DIALOGUE_EDITOR_PASSWORD` длиной от 12 до 512 символов. Для паролей с `$` или пробелами использовать одинарные кавычки. `.env` исключён из Git и образа.
+3. Собрать и запустить сервер:
+
+```powershell
+docker compose up --build -d
+```
+
+Открыть [http://127.0.0.1:5189](http://127.0.0.1:5189). Логины — `admin` и `editor`, пароли заданы в `.env`. Порт меняется через `DIALOGUE_PORT`; при одновременном локальном запуске нужно выбрать свободный порт.
+
+Compose предназначен для локальной демонстрации в Development и публикует HTTP только на 127.0.0.1. В контейнере приложение работает от пользователя `app`. SDK .NET на компьютере для этого способа запуска не нужен.
+
+База, ключи cookie и резервные копии находятся в постоянном томе `dialogue-data`, в каталоге `/data`. Это отдельное хранилище от `artifacts/demo-data` обычного запуска. Пароли из `.env` создают только отсутствующие начальные аккаунты: изменение файла не меняет пароль существующего пользователя.
+
+```powershell
+docker compose logs --tail 100 server
+docker compose down
+docker compose up -d
+```
+
+`down` без параметра `-v` сохраняет том с данными.
+
+Для резервной копии сначала остановить сервер:
+
+```powershell
+docker compose stop server
+docker compose run --rm server --maintenance=backup
+docker compose up -d
+docker compose cp server:/data/backups ./artifacts/docker-backups
+```
+
+Для восстановления выбранной копии также остановить сервер, выполнить `docker compose run --rm server --maintenance=restore --file=/data/backups/имя-файла.db`, затем `docker compose up -d`. Для сброса пароля администратора при остановленном сервере использовать `docker compose run --rm server --maintenance=reset-admin --login=admin`.
+
 ## Локальный запуск через PowerShell
 
 Нужен .NET 10 SDK:
