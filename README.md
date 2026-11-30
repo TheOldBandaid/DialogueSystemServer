@@ -93,3 +93,5 @@ cd tests/DialogueSystem.BrowserTests
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm test
 ```
+
+ >  (｡•́︿•̀｡) я так хотела перенести диалоги из batman enemy within, а потом мне стало страшно за авторские права. Поэтому один из демонстрационных сценариев теперь представляет собой фанфик про Бистбоя. На архитектуру приложения это не повлияло.
